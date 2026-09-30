@@ -65,29 +65,31 @@ def declare_mode(default_value=None):
     )
 
 
-def generate_robot_description(bringup_pkg, what):
-    return Command(
-        [
-            ExecutableInPackage(f"generate_{what}_description.py", bringup_pkg),
-            " robot_namespace:",
-            LaunchConfiguration("robot_namespace"),
-            " robot_model:",
-            LaunchConfiguration("robot_model", default="none"),
-            " base_name:",
-            LaunchConfiguration("base_name"),
-            " mode:",
-            LaunchConfiguration("mode"),
-        ],
-        on_stderr="ignore",
-    )
+def generate_robot_description(bringup_pkg, what, additional_arguments=None):
+    command = [
+        ExecutableInPackage(f"generate_{what}_description.py", bringup_pkg),
+        " robot_namespace:",
+        LaunchConfiguration("robot_namespace"),
+        " robot_model:",
+        LaunchConfiguration("robot_model", default="none"),
+        " base_name:",
+        LaunchConfiguration("base_name"),
+        " mode:",
+        LaunchConfiguration("mode"),
+    ]
+
+    for name, value in (additional_arguments or {}).items():
+        command.extend([f" {name}:", value])
+
+    return Command(command, on_stderr="ignore")
 
 
-def generate_robot_urdf_description(bringup_pkg):
-    return generate_robot_description(bringup_pkg, "urdf")
+def generate_robot_urdf_description(bringup_pkg, additional_arguments=None):
+    return generate_robot_description(bringup_pkg, "urdf", additional_arguments)
 
 
-def generate_robot_ros2_control_description(bringup_pkg):
-    return generate_robot_description(bringup_pkg, "ros2_control")
+def generate_robot_ros2_control_description(bringup_pkg, additional_arguments=None):
+    return generate_robot_description(bringup_pkg, "ros2_control", additional_arguments)
 
 
 def declare_robot_urdf_description(default_value=None):
