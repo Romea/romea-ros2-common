@@ -23,6 +23,7 @@ from .profiles import ScriptParameterProfiles
 
 
 class CompactHelpFormatter(argparse.RawTextHelpFormatter):
+
     def __init__(self, *args, **kwargs):
         kwargs["max_help_position"] = 4
         kwargs["width"] = 100
@@ -30,6 +31,7 @@ class CompactHelpFormatter(argparse.RawTextHelpFormatter):
 
 
 class ScriptParametersCompleter:
+
     def __init__(
         self,
         parameters: list[ScriptParameterDescription],

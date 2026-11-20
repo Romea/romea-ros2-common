@@ -25,6 +25,7 @@ from .utils import (
 
 
 class MetaDescription:
+
     def __init__(self, description_type, meta_description_file_path):
 
         self.type = description_type
@@ -95,6 +96,7 @@ class MetaDescription:
 
 
 class SensorMetaDescription:
+
     def __init__(self, description_type, meta_description_file_path, robot_name=None):
         self.__type = description_type
         self.__robot_name = str(robot_name or "")

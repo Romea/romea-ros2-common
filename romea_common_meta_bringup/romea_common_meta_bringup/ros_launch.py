@@ -147,6 +147,7 @@ def get_meta_description_file_path(context):
 
 
 class LaunchFileGenerator:
+
     def __init__(self, entity_type):
         self.__entity_namespace_name = f"{entity_type}_namespace"
 

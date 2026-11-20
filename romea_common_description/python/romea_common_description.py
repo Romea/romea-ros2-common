@@ -99,6 +99,7 @@ def generate_configuration_file(configuration, units, extended, depth=0):
 
 
 class DeviceConfiguration:
+
     def __init__(self, device_name, specifications, user_configuration, units={}):
         self.device_name = device_name
         self.specifications = specifications

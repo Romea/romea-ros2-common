@@ -28,6 +28,7 @@ from .descriptions import (
 
 
 class ScriptParameterProfiles:
+
     @staticmethod
     def for_launch_file_generation(device_type: str) -> list[ScriptParameterDescription]:
         return [
