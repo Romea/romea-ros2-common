@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 project(romea_common_utils)
 
 # Default to C99
@@ -20,6 +20,7 @@ set(ROS_DISTRO "ROS_${ROS_DISTRO}")
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_action REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
@@ -34,6 +35,9 @@ find_package(tf2_ros REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(romea_core_common REQUIRED)
 find_package(romea_common_msgs REQUIRED)
+find_package(message_filters REQUIRED)
+find_package(realtime_tools REQUIRED)
+find_package(tf2_msgs REQUIRED)
 #find_package(rviz_visual_tools REQUIRED)
 
 
@@ -55,18 +59,37 @@ add_library(${PROJECT_NAME} SHARED
     src/qos.cpp)
 #    src/rviz.cpp
 
-ament_target_dependencies(${PROJECT_NAME}
-    rclcpp
-    rclcpp_lifecycle
-    rclcpp_action
-    romea_core_common
-    romea_common_msgs
-    diagnostic_msgs
-    geometry_msgs
-    nav_msgs
-    sensor_msgs
-    tf2_ros
-    tf2_eigen)
+
+target_link_libraries(${PROJECT_NAME} PUBLIC
+    rclcpp::rclcpp
+    rclcpp_lifecycle::rclcpp_lifecycle
+    rclcpp_action::rclcpp_action
+    tf2_ros::tf2_ros
+    tf2_eigen::tf2_eigen
+    Eigen3::Eigen
+    message_filters::message_filters
+    realtime_tools::realtime_tools
+    ${tf2_msgs_TARGETS}
+    ${diagnostic_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    ${nav_msgs_TARGETS}
+    ${sensor_msgs_TARGETS}
+    ${romea_common_msgs_TARGETS}
+    romea_core_common::romea_core_common
+)
+
+# ament_target_dependencies(${PROJECT_NAME}
+#     rclcpp
+#     rclcpp_lifecycle
+#     rclcpp_action
+#     romea_core_common
+#     romea_common_msgs
+#     diagnostic_msgs
+#     geometry_msgs
+#     nav_msgs
+#     sensor_msgs
+#     tf2_ros
+#     tf2_eigen)
 #    rviz_visual_tools
 
 
@@ -75,7 +98,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     $<INSTALL_INTERFACE:include>)
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC ROS_DISTRO=${ROS_DISTRO})
-#-DROS_DISTRO=${ROS_DISTRO}
+
 ament_export_dependencies(eigen3_cmake_module)
 ament_export_dependencies(Eigen3)
 ament_export_dependencies(rclcpp)
@@ -89,17 +112,21 @@ ament_export_dependencies(nav_msgs)
 ament_export_dependencies(sensor_msgs)
 ament_export_dependencies(tf2_ros)
 ament_export_dependencies(tf2_eigen)
+ament_export_dependencies(message_filters)
+ament_export_dependencies(realtime_tools)
+ament_export_dependencies(tf2_msgs)
 #ament_export_dependencies(rviz_visual_tools)
 
-ament_export_include_directories(include)
-ament_export_libraries(${PROJECT_NAME})
-#ament_export_targets(export_${PROJECT_NAME})
+# ament_export_include_directories(include)
+# ament_export_libraries(${PROJECT_NAME})
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 
 ament_python_install_module(python/romea_common_utils.py)
 
 install(
   DIRECTORY include/
   DESTINATION include
+  PATTERN "rviz.hpp" EXCLUDE
 )
 
 install(

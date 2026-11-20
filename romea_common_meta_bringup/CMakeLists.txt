@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 project(romea_common_meta_bringup)
 
 # Default to C++14
@@ -7,6 +7,7 @@ if(NOT CMAKE_CXX_STANDARD)
 endif()
 
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 
@@ -16,7 +17,13 @@ ament_python_install_package(romea_common_meta_bringup)
 
 add_executable(urdf_broadcaster_node src/urdf_broadcaster.cpp)
 
-ament_target_dependencies(urdf_broadcaster_node rclcpp std_msgs)
+target_link_libraries(urdf_broadcaster_node
+  PRIVATE
+    rclcpp::rclcpp
+    ${std_msgs_TARGETS}
+)
+
+# ament_target_dependencies(urdf_broadcaster_node rclcpp std_msgs)
 
 install(TARGETS urdf_broadcaster_node DESTINATION lib/${PROJECT_NAME})
 
