@@ -231,14 +231,18 @@ class ScriptParameters:
         cls,
         descriptions: list[ScriptParameterDescription],
         argument_name: str = "parameters",
-        separator: str = ":=",
-        **parser_kwargs,
+        *,
+        prog: Optional[str] = None,
+        description: Optional[str] = None,
+        epilog: Optional[str] = None,
     ) -> "ScriptParameters":
         parser = ScriptParametersCompleter.build_parser(
             parameters=descriptions,
             argument_name=argument_name,
-            separator=separator,
-            **parser_kwargs,
+            separator=":=",
+            prog=prog,
+            description=description,
+            epilog=epilog,
         )
 
         parsed_args = parser.parse_args()
@@ -247,7 +251,7 @@ class ScriptParameters:
         return cls(
             argv=argv,
             descriptions=descriptions,
-            separators=(separator,),
+            separators=(":=", ":"),
         )
 
 

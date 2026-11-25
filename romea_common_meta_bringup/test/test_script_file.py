@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from argparse import Namespace
+import sys
 
 import pytest
 
@@ -68,6 +69,38 @@ def test_rejects_empty_name(argument):
 def test_rejects_empty_value(argument):
     with pytest.raises(ValueError, match="Argument value cannot be empty"):
         ScriptParameters([argument])
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["foo:bar", "flag:true"],
+        ["foo:=bar", "flag:=true"],
+        ["foo:bar", "flag:=true"],
+    ],
+)
+def test_from_cli_accepts_both_syntaxes(monkeypatch, arguments):
+    monkeypatch.setattr(sys, "argv", ["generate", *arguments])
+    params = ScriptParameters.from_cli([
+        ScriptParameterDescription("foo"),
+        ScriptParameterDescription("flag", values=["true", "false"]),
+    ])
+    assert params.pop_str("foo") == "bar"
+    assert params.pop_bool("flag") == "true"
+
+
+def test_from_cli_help_uses_colon_equals(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["generate", "--help"])
+    with pytest.raises(SystemExit) as exc:
+        ScriptParameters.from_cli([ScriptParameterDescription("foo")])
+    assert exc.value.code == 0
+    assert "<key>:=<value>" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("separator", [":", ":=", "="])
+def test_from_cli_rejects_separator_option(separator):
+    with pytest.raises(TypeError, match="unexpected keyword argument 'separator'"):
+        ScriptParameters.from_cli([], separator=separator)
 
 
 def test_pop_str_returns_existing_value():
