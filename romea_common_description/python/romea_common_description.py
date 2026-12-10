@@ -21,8 +21,8 @@ from ament_index_python.packages import get_package_share_directory
 import xacro
 
 
-def retrieve_configuration_mode(mode):
-    mode = mode.replace("replay_", "")
+def retrieve_configuration_mode(mode: str):
+    mode = mode.removeprefix("replay_")
     if mode == "simulation":
         mode = "simulation_gazebo"
     return mode
