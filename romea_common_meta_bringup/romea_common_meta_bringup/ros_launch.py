@@ -58,7 +58,12 @@ def declare_mode(default_value=None):
                 "simulation_gazebo_classic",
                 "simulation_isaac",
                 "simulation_4dv",
-                "replay",
+                "replay"
+                "replay_live",
+                "replay_simulation",
+                "replay_simulation_gazebo",
+                "replay_simulation_gazebo_classic",
+                "replay_simulation_isaac",
             ],
         },
         default_value,

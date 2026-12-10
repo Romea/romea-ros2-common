@@ -21,6 +21,13 @@ from ament_index_python.packages import get_package_share_directory
 import xacro
 
 
+def retrieve_configuration_mode(mode):
+    mode = mode.replace("replay_", "")
+    if mode == "simulation":
+        mode = "simulation_gazebo"
+    return mode
+
+
 def get_configuration_file_path(pkg, device_description, what, config_directory):
     model = device_description["model"]
     version = device_description["version"]

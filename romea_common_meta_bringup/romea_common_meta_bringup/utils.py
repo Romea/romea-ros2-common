@@ -71,6 +71,8 @@ def device_link_name(robot_name, device_name):
 
 
 def complete_mode(mode):
+    if mode == "replay":
+        mode += "_live"
     if mode == "simulation":
         pkgs = get_packages_with_prefixes()
         if "gazebo_ros" in pkgs:
